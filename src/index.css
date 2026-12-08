@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: "Inter", "Manrope", system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    background-color: #F4F8FB;
+    color: #0F2437;
+  }
+}
+
+/* Custom scrollbar for clean SaaS feel */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #edf3f7;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #b7cad9;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #8aa7be;
+}
+
+/* Leaflet container z-index fix so modals & sticky headers stay above map controls */
+.leaflet-container {
+  font-family: "Inter", "Manrope", system-ui, sans-serif;
+  z-index: 1;
+}
+
+.leaflet-pane,
+.leaflet-top,
+.leaflet-bottom {
+  z-index: 10 !important;
+}
